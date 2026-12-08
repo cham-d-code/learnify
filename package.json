@@ -1,0 +1,17 @@
+{
+  "name": "learnify",
+  "private": true,
+  "workspaces": [
+    "functions"
+  ],
+  "scripts": {
+    "build:backend": "npm run build --workspace functions",
+    "backend:local": "npm run build:backend && firebase emulators:start --project demo-learnify",
+    "test:backend": "npm run build:backend && firebase emulators:exec --config firebase.test.json --project demo-learnify-test \"node --test tests/backend.test.cjs\"",
+    "backend:seed-camera": "node firebase/seed-tutor-camera.cjs",
+    "backend:seed-classroom": "node firebase/seed-classroom.cjs"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.37.0"
+  }
+}
